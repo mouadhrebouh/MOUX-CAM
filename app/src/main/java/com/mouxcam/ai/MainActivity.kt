@@ -1,7 +1,7 @@
 package com.mouxcam.ai
 
 import android.Manifest
-import android.app.Activity
+import androidx.activity.ComponentActivity
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.Gravity
@@ -31,7 +31,7 @@ import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private lateinit var previewView: PreviewView
     private lateinit var statusText: TextView
     private lateinit var cameraExecutor: ExecutorService
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
 
                 cameraProvider.unbindAll()
                 cameraProvider.bindToLifecycle(
-                    this, selector, preview, imageCapture, videoCapture
+                    this@MainActivity, selector, preview, imageCapture!!, videoCapture!!
                 )
                 statusText.text = "MOUX CAM AI  •  الكاميرا جاهزة"
             } catch (e: Exception) {
